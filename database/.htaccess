@@ -1,0 +1,7 @@
+# Prevent direct access to database files
+<FilesMatch "\.(sqlite|db|sql)$">
+    Order deny,allow
+    Deny from all
+</FilesMatch>
+Options -Indexes
+

@@ -1,0 +1,26 @@
+# Apache Configuration for Portfolio Luxury Black & Gold
+DirectoryIndex index.php index.html
+
+# Prevent Directory Browsing
+Options -Indexes
+
+# Rewrite Rules for convenience
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^login/?$ admin/login.php [R=302,L]
+</IfModule>
+
+# UTF-8 Encoding
+AddDefaultCharset UTF-8
+
+# Protect sensitive files and directories
+<FilesMatch "^\.|\.(sqlite|db|sql|log|ini|env|bak)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Enable GZIP Compression for performance
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json
+</IfModule>
+
